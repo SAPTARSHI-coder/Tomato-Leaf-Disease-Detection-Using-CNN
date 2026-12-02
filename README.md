@@ -1,98 +1,74 @@
-# Tomato Leaf Disease Detection System
+<div align="center">
 
-[![Python 3.8+](https://img.shields.io/badge/Python-3.8+-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://python.org)
-[![TensorFlow / Keras](https://img.shields.io/badge/Framework-TensorFlow%20%7C%20Keras-FF6F00?style=for-the-badge&logo=tensorflow&logoColor=white)](https://tensorflow.org)
-[![Flask](https://img.shields.io/badge/App-Flask-000000?style=for-the-badge&logo=flask&logoColor=white)](https://palletsprojects.com/p/flask/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)](LICENSE)
+# Tomato Leaf Disease Detection Using Transfer Learning & CNN
 
-An intelligent computer vision system for automated detection and diagnosis of tomato leaf diseases using Convolutional Neural Networks (CNN) and Transfer Learning (EfficientNetB0). Features a complete model training workflow, evaluation metrics, and a responsive Flask web application for interactive classification.
+**Deep Learning Plant Pathology Classifier with Flask Web Interface & Academic LaTeX Documentation**
 
----
+<p align="center">
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white) ![Deep Learning](https://img.shields.io/badge/CNN-Transfer_Learning-ee4c2c?style=flat-square) ![Flask](https://img.shields.io/badge/Flask-000000?style=flat-square&logo=flask) ![LaTeX](https://img.shields.io/badge/LaTeX-Report-008080?style=flat-square&logo=latex)
+</p>
 
-## 📌 Project Overview
-
-Tomato crops are susceptible to numerous fungal, bacterial, and viral foliar diseases that can severely impact agricultural yields. Early and accurate detection allows farmers to administer targeted treatments before widespread crop damage occurs.
-
-This project delivers:
-- **Binary & Multi-class Detection**: Distinguishes between healthy tomato leaves and diseased specimens.
-- **Deep Learning Pipelines**: Preprocessing, augmentation, model training, and checkpointing (`best_model.h5`).
-- **Interactive Web Interface**: A modern Flask-powered web application allowing users to upload leaf photos for immediate diagnosis and confidence scores.
-- **Comprehensive Academic Report**: Complete documentation including formal LaTeX reports, methodology breakdowns, and presentations.
+</div>
 
 ---
 
-## 🔬 Dataset & Preprocessing
+## Overview
 
-The model is trained on curated agricultural imagery divided into structured training and evaluation sets:
-- **Image Preprocessing**: Resizing to $224 \times 224$, standard RGB normalization, and data augmentation (rotations, horizontal flips, zoom).
-- **Split Configuration**: Automated dataset splitting via `split_dataset.py` into stratified training and testing partitions (`dataset/` and `dataset_binary/`).
+An end-to-end agricultural computer vision pipeline classifying tomato leaf pathologies using Convolutional Neural Networks (CNNs) and transfer learning, paired with a Flask prediction web app and complete LaTeX project report.
 
----
+## Key Highlights
 
-## 🏗️ Architecture & Model Pipeline
+- **CNN & Transfer Learning Pipeline**: Automated image preprocessing, augmentation, and multi-class leaf disease classification.
+- **Web Inference App**: Upload leaf photographs through a clean Flask interface for real-time class prediction.
+- **Academic Documentation**: Includes complete LaTeX technical documentation and evaluation methodology.
 
-1. **Backbone**: EfficientNetB0 / Custom Convolutional Backbone with Transfer Learning.
-2. **Dense Head**: Global Average Pooling $\rightarrow$ Dense layers with Batch Normalization and Dropout $\rightarrow$ Softmax/Sigmoid classification output.
-3. **Loss & Optimizer**: Binary/Categorical Cross-entropy optimized via Adam with learning-rate scheduling and Early Stopping.
+## Tech Stack
 
----
+| Layer | Technologies |
+| :--- | :--- |
+| **Deep Learning** | Python, TensorFlow / Keras / PyTorch CNN Transfer Learning |
+| **Web Serving** | Flask |
+| **Documentation** | LaTeX Technical Report |
 
-## 🚀 Quickstart Guide
+## Repository Structure
 
-### 1. Installation & Environment Setup
+```text
+Tomato-Leaf-Disease-Detection-Using-CNN/
+├── .gitignore
+├── 4868a14d-e319-4db0-bdd5-241e50a05bf8___Matt_S_CG-6451_JPG.rf.e2f1d51cbf40fa2f08e5c63143769501.jpg
+├── Adamas_University_Logo.png
+├── Project 2nd Part.pdf
+├── README.md
+├── Tomato_Leaf_Disease_Presentation.pptx
+├── Tomato_Leaf_Disease_Report.aux
+├── Tomato_Leaf_Disease_Report.docx
+├── Tomato_Leaf_Disease_Report.fdb_latexmk
+├── Tomato_Leaf_Disease_Report.fls
+├── Tomato_Leaf_Disease_Report.lof
+├── Tomato_Leaf_Disease_Report.log
+├── Tomato_Leaf_Disease_Report.lot
+├── Tomato_Leaf_Disease_Report.md
+├── Tomato_Leaf_Disease_Report.out
+├── Tomato_Leaf_Disease_Report.pdf
+├── Tomato_Leaf_Disease_Report.tex
+└── Tomato_Leaf_Disease_Report.toc
+└── ... (22 more entries)
+```
+
+## Quick Start
 
 ```bash
-# Clone the repository
 git clone https://github.com/SAPTARSHI-coder/Tomato-Leaf-Disease-Detection-Using-CNN.git
 cd Tomato-Leaf-Disease-Detection-Using-CNN
-
-# Install required dependencies
-pip install tensorflow keras flask werkzeug pillow matplotlib numpy
-```
-
-### 2. Launch the Flask Web Dashboard
-
-```bash
+pip install -r requirements.txt
 python app.py
 ```
-Open your browser and navigate to `http://localhost:5000` to access the interactive diagnosis interface.
-
-### 3. Run Inference from CLI
-
-```bash
-python predict.py --image path/to/leaf_image.jpg
-```
-
-### 4. Retrain or Evaluate the Model
-
-```bash
-python train_model.py
-```
-Training telemetry and accuracy graphs will be exported to `final_graph.png` and `training_results.json`.
 
 ---
 
-## 📁 Repository Structure
-
-```
-├── app.py                      # Flask web application & diagnosis API
-├── predict.py                  # Standalone inference & classification module
-├── train_model.py              # CNN model training and validation workflow
-├── convert_binary.py           # Utility to organize binary classification sets
-├── split_dataset.py            # Train/validation/test split generation
-├── graph.py                    # Loss & accuracy curve visualization generator
-├── training_results.json       # Serialized metrics and training telemetry
-├── final_graph.png             # Performance visual plots
-├── dataset/                    # Dataset directory
-├── templates/                  # Frontend HTML/CSS templates for web app
-└── Tomato_Leaf_Disease_Report.*# Formal LaTeX and PDF academic reports
-```
-
----
-
-## 👨‍💻 Author
-
-**Saptarshi Sadhu**
-- Website: [saptarshisadhu.co.in](https://saptarshisadhu.co.in/)
-- GitHub: [@SAPTARSHI-coder](https://github.com/SAPTARSHI-coder)
-- LinkedIn: [in/saptarshi-sadhu](https://www.linkedin.com/in/saptarshi-sadhu/)
+<div align="center">
+  Built by <a href="https://saptarshisadhu.in"><strong>Saptarshi Sadhu</strong></a> ·
+  <a href="https://github.com/SAPTARSHI-coder">GitHub</a> ·
+  <a href="https://orcid.org/0009-0009-7505-1973">ORCID</a> ·
+  <a href="https://www.linkedin.com/in/saptarshi-sadhu/">LinkedIn</a>
+</div>
