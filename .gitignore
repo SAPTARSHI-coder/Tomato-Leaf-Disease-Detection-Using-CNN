@@ -5,3 +5,11 @@
 *.gz
 *.fls
 *.fdb_latexmk
+__pycache__/
+*.py[cod]
+.DS_Store
+.env
+.venv/
+*.lof
+*.lot
+*.synctex.gz
